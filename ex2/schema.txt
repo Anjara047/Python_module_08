@@ -1,0 +1,75 @@
+                    oracle.py
+                         │
+                         ▼
+          ┌─────────────────────────┐
+          │      START PROGRAM      │
+          └─────────────────────────┘
+                         │
+                         ▼
+              print Oracle status
+                         │
+                         ▼
+         ┌──────────────────────────┐
+         │ load_dotenv()            │
+         │ Load .env configuration  │
+         └──────────────────────────┘
+                         │
+                         ▼
+         ┌──────────────────────────┐
+         │ Read environment vars    │
+         │ with os.getenv()         │
+         └──────────────────────────┘
+                         │
+                         ▼
+        ┌─────────────────────────────┐
+        │ MATRIX_MODE                │
+        │ DATABASE_URL               │
+        │ API_KEY                    │
+        │ LOG_LEVEL                  │
+        │ ZION_ENDPOINT              │
+        └─────────────────────────────┘
+                         │
+                         ▼
+          ┌────────────────────────┐
+          │ Check missing configs  │
+          └────────────────────────┘
+                         │
+          ┌──────────────┴──────────────┐
+          │                             │
+          ▼                             ▼
+ Missing variable?               Everything exists?
+          │                             │
+          ▼                             ▼
+ print warning                 print configuration
+          │                             │
+          ▼                             ▼
+ continue execution           continue execution
+                         │
+                         ▼
+        ┌──────────────────────────────┐
+        │ Detect current mode          │
+        │ development / production     │
+        └──────────────────────────────┘
+                         │
+          ┌──────────────┴──────────────┐
+          │                             │
+          ▼                             ▼
+ development                    production
+          │                             │
+          ▼                             ▼
+ DEBUG logs                   secure mode
+ local DB                     real endpoint
+ test API                     production API
+                         │
+                         ▼
+         ┌──────────────────────────┐
+         │ Security checks          │
+         │ .env in .gitignore ?     │
+         │ secrets hardcoded ?      │
+         └──────────────────────────┘
+                         │
+                         ▼
+           print final Oracle output
+                         │
+                         ▼
+                    END PROGRAM
